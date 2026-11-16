@@ -53,8 +53,7 @@ router.post('/request', asyncHandler(async (req, res) => {
     return res.status(400).json({ error: 'loan_id and surety_member_id are required' });
   }
 
-  const result = await supabaseAdmin
-    .rpc('request_surety', {
+  const result = await req.supabase.rpc('request_surety', {
       p_loan_id: loan_id,
       p_surety_member_id: surety_member_id
     });
@@ -107,8 +106,7 @@ router.post('/accept', asyncHandler(async (req, res) => {
     return res.status(400).json({ error: 'Surety request is not pending' });
   }
 
-  const result = await supabaseAdmin
-    .rpc('accept_surety', {
+  const result = await req.supabase.rpc('accept_surety', {
       p_surety_id: surety_id
     });
 
