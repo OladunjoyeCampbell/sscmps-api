@@ -54,9 +54,9 @@ router.post('/request', asyncHandler(async (req, res) => {
   }
 
   const result = await req.supabase.rpc('request_surety', {
-      p_loan_id: loan_id,
-      p_surety_member_id: surety_member_id
-    });
+    p_loan_id: loan_id,
+    p_surety_member_id: surety_member_id
+  });
 
   if (result.error) {
     return res.status(400).json({ error: result.error.message });
@@ -107,8 +107,8 @@ router.post('/accept', asyncHandler(async (req, res) => {
   }
 
   const result = await req.supabase.rpc('accept_surety', {
-      p_surety_id: surety_id
-    });
+    p_surety_id: surety_id
+  });
 
   if (result.error) {
     return res.status(400).json({ error: result.error.message });

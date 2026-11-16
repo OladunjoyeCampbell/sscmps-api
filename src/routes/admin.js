@@ -129,11 +129,14 @@ router.post(
 
 /**
  * POST /api/admin/members/update-status
- * Change a member's lifecycle status (Active / Suspended / Terminated / Exited).
+ * Reactivate or suspend a member (Active / Suspended only).
  * Access: Chairman, Secretary, Treasurer, ManagementCommittee, SystemAdmin
  *
- * NEW: when the new status is Terminated or Exited, stamp
- * session_invalidated_at so any open session is rejected on next refresh.
+ * Terminations and exits follow separate bye-law processes:
+ *   - record-factual-termination (death, insanity, employment ended)
+ *   - expulsion via general meeting vote
+ *   - member-initiated Final Exit withdrawal
+ * Those RPCs set session_invalidated_at themselves.
  */
 router.post(
   '/members/update-status',
@@ -154,13 +157,6 @@ router.post(
     }
 
     const updates = { status, updated_at: new Date().toISOString() };
-
-    if (status === 'Terminated' || status === 'Exited') {
-      updates.termination_date = new Date().toISOString().split('T')[0];
-      updates.termination_reason = reason || null;
-      // NEW: force existing sessions to be rejected on next refresh
-      updates.session_invalidated_at = new Date().toISOString();
-    }
 
     const { data, error } = await supabaseAdmin
       .from('members')
